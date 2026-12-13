@@ -1,4 +1,4 @@
-This is an unofficial, local, text-only prototype based on Open Notebook 1.15.1.
+This is an unofficial, local, text-only prototype based on Open Notebook 1.16.0.
 It uses the documented SIWC OAuth flow and public Responses endpoint. It does
 not copy OpenAI Devkit code or use browser cookies or another app's login.
 

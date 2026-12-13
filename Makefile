@@ -205,11 +205,11 @@ status:
 	@echo "Database (SurrealDB):"
 	@docker compose ps surrealdb 2>/dev/null || echo "  ❌ Not running"
 	@echo "API Backend:"
-	@pgrep -f "run_api.py\|uvicorn api.main:app" >/dev/null && echo "  ✅ Running" || echo "  ❌ Not running"
+	@(pgrep -f "[r]un_api.py" >/dev/null || pgrep -f "[u]vicorn api.main:app" >/dev/null) && echo "  ✅ Running" || echo "  ❌ Not running"
 	@echo "Background Worker:"
-	@pgrep -f "open_notebook.queue_worker" >/dev/null && echo "  ✅ Running" || echo "  ❌ Not running"
+	@pgrep -f "[o]pen_notebook.queue_worker" >/dev/null && echo "  ✅ Running" || echo "  ❌ Not running"
 	@echo "Next.js Frontend:"
-	@pgrep -f "next dev" >/dev/null && echo "  ✅ Running" || echo "  ❌ Not running"
+	@pgrep -f "[n]ext dev" >/dev/null && echo "  ✅ Running" || echo "  ❌ Not running"
 
 # === Documentation Export ===
 export-docs:

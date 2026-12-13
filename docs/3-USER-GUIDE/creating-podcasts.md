@@ -8,7 +8,7 @@ Podcasts live on the **Podcasts** page (sidebar, under **Create**), which has tw
 
 ## Before Your First Episode: Set Up Profiles
 
-You need at least one **speaker profile** with a voice model and one **episode profile** with an outline and transcript model.
+You need at least one **speaker profile** with a voice model (or a **Default Text-to-Speech Model** set in Manage → Models) and one **episode profile** with an outline and transcript model.
 
 Open **Podcasts → Profiles**. A new install already has three speaker profiles and three episode profiles, but **none of them has models assigned**; they show a **Setup required** badge (upgraded installations may already have models on them). Either edit them or create your own. Create speakers first: episode profiles reference a speaker profile.
 
@@ -23,7 +23,7 @@ Click **Create speaker** (or **Edit** on an existing one) and fill in:
 | Field | Notes |
 |-------|-------|
 | **Profile name**, **Description** | For you |
-| **Voice model** | Required. The TTS model all speakers use by default |
+| **Voice model** | Required in this form. The TTS model all speakers use by default |
 | **Speakers** | One to four. **Add speaker** for more |
 | → **Name** | The name used in the script |
 | → **Voice ID** | A voice name of the voice model, typed exactly (for example `nova` for OpenAI). Check your TTS provider's voice list |
@@ -31,6 +31,8 @@ Click **Create speaker** (or **Edit** on an existing one) and fill in:
 | → **Per-speaker TTS override (optional)** | A different voice model for this speaker, or **Use profile default** |
 
 The seeded profiles use OpenAI voice names (`nova`, `alloy`, ...). If your voice model is from another provider, change the Voice IDs, or generation fails with a voice error.
+
+The seeded speaker profiles ship without a voice model. If a **Default Text-to-Speech Model** is set in Manage → Models, they use it until you pick one here.
 
 ### Episode profile
 
@@ -74,6 +76,7 @@ The **Episodes** tab groups episodes into **Currently Processing**, **Queued / P
 
 Each episode card has:
 - an **audio player** (completed episodes),
+- **Download** (completed episodes): saves the episode as an `.mp3` file named after the episode. The same button is in **Details**, next to the player. Use it in Safari, whose player has no download option,
 - **Details**, with the episode's **Summary** (profiles and models used), **Outline** and **Transcript**,
 - **Delete** (removes the episode and its audio file),
 - **Retry** (failed episodes): deletes the failed episode and submits a new job with the same name, content, episode profile and speaker profile, using the profiles' current settings (so you can fix a profile, then retry). The episode's **Additional instructions** are not kept.

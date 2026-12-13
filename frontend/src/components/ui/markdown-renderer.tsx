@@ -1,6 +1,7 @@
 'use client'
 
 import ReactMarkdown from 'react-markdown'
+import remarkCjkFriendly from 'remark-cjk-friendly'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
@@ -39,6 +40,7 @@ import tsx from 'react-syntax-highlighter/dist/esm/languages/prism/tsx'
 import typescript from 'react-syntax-highlighter/dist/esm/languages/prism/typescript'
 import yaml from 'react-syntax-highlighter/dist/esm/languages/prism/yaml'
 
+import { memo } from 'react'
 import type {ExtraProps} from 'react-markdown'
 import type {ComponentProps, ElementType} from 'react'
 
@@ -55,7 +57,10 @@ type Components = {
   [Key in Extract<ElementType, string>]?: ElementType<ComponentProps<Key> & ExtraProps>
 }
 
-export function MarkdownRenderer({ children, components = {}}: { children: React.ReactNode , components?: Components }) {
+// Memoized: each render parses the whole Markdown string again, which takes
+// seconds for a long source. Parents such as the source chat page re-render on
+// every chat state change while the text stays the same.
+export const MarkdownRenderer = memo(function MarkdownRenderer({ children, components = {}}: { children: React.ReactNode , components?: Components }) {
 
   const { getEffectiveTheme } = useThemeStore()
   const isDark = getEffectiveTheme() === 'dark'
@@ -63,7 +68,7 @@ export function MarkdownRenderer({ children, components = {}}: { children: React
   return (
     <div className="prose prose-sm prose-neutral dark:prose-invert max-w-none break-words prose-headings:font-semibold prose-a:text-primary prose-a:break-all prose-code:before:content-none prose-code:after:content-none prose-pre:p-0 prose-pre:bg-transparent prose-p:mb-4 prose-p:leading-7 prose-li:mb-2">
         <ReactMarkdown
-          remarkPlugins={[remarkGfm, remarkMath]}
+          remarkPlugins={[remarkGfm, remarkCjkFriendly, remarkMath]}
           rehypePlugins={[[rehypeKatex, KATEX_OPTIONS]]}
           components={{...{
             p: ({ children }) => <p className="mb-4">{children}</p>,
@@ -94,7 +99,7 @@ export function MarkdownRenderer({ children, components = {}}: { children: React
                   language={match ? match[1] : 'text'}
                   style={isDark ? darkTheme : lightTheme}
                   PreTag="div"
-                  className="text-sm border border-border"
+                  className="text-sm border border-border max-w-full overflow-x-auto"
                 >
                   {String(children)}
                 </SyntaxHighlighter>
@@ -108,4 +113,4 @@ export function MarkdownRenderer({ children, components = {}}: { children: React
         </ReactMarkdown>
       </div>
   )
-}
+})
